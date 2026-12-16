@@ -1,0 +1,10 @@
+split,measure,BAL,NFL_avg_other_teams,BAL_rank_of_32,BAL_dropbacks
+1st half (all),5+ rushers (2020-25),0.26,0.262,16,2082
+1st half (all),FTN blitz (2022-26),0.251,0.271,20,1567
+1st half (all),Cover 0 (2020-25),0.047,0.036,5,1991
+4th quarter (all),5+ rushers (2020-25),0.282,0.259,11,1303
+4th quarter (all),FTN blitz (2022-26),0.257,0.273,19,1024
+4th quarter (all),Cover 0 (2020-25),0.105,0.052,1,1240
+"4th quarter, leading 1-16",5+ rushers (2020-25),0.259,0.228,9,725
+"4th quarter, leading 1-16",FTN blitz (2022-26),0.225,0.246,20,570
+"4th quarter, leading 1-16",Cover 0 (2020-25),0.116,0.045,1,688
