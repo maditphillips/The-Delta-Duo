@@ -198,17 +198,29 @@ def cmd_week():
             "role_basis", "role_from", "role_weight", "role_absent",
             "role_starts", "role_start_att", "role_start_car", "role_lambda",
             "weather_adj", "weather_desc"]
+    # Sleeper's ruled-out list (IR, Out, Doubtful and the rest, less anyone in
+    # returning.csv). The model prices every rostered man as if he plays, so
+    # without this Puka Nacua on IR sat third among receivers in the raw file.
+    # They are flagged in the pool, not zeroed: the site reads the pool and
+    # needs a scratch's projection to tell his teammates his work is open.
+    from .heirs import bare, ruled_out
+    gone = ruled_out(TARGET_SEASON, week)
+    gone = set(zip(gone.key, gone.team))
     for (pos, scoring), df in lists.items():
         if len(cons):
             df = df.merge(cons, on="player_id", how="left")
         cols = [c for c in keep if c in df.columns]
         out = df[cols].round(3)
+        out["ruled_out"] = [int((bare(n), t) in gone)
+                            for n, t in zip(out.player_name, out.team)]
         path = outdir / f"{pos.lower()}_{scoring}.csv"
-        pub = published(out, pos)
+        pub = published(out[out.ruled_out.eq(0)], pos).copy()
+        pub["rank_data"] = range(1, len(pub) + 1)
         pub.to_csv(path, index=False)
         out.to_csv(outdir / f"{pos.lower()}_{scoring}_pool.csv", index=False)
         print(f"  wrote {path.relative_to(OUTPUTS.parent)}  "
-              f"({len(pub)} players, {len(out)} in the pool)")
+              f"({len(pub)} players, {len(out)} in the pool, "
+              f"{int(out.ruled_out.sum())} ruled out)")
 
     # Players who may be back and that the board likely underprices. Listed
     # for a human decision; see dd/returners.py for why it is not automatic.
