@@ -185,6 +185,9 @@ def cmd_week():
             "expected_pass_yards", "target_share_eb", "snap_share_eb",
             "sd_games", "sd_targets", "sd_carries", "sd_attempts",
             "sd_snap_share", "sd_target_share", "sd_carry_share",
+            # Plain season averages, for the notes only (see target_rows).
+            "avg_targets", "avg_carries", "avg_attempts", "avg_snap_share",
+            "avg_target_share", "avg_carry_share",
             "b_targets", "b_carries", "b_attempts", "b_snap_share",
             "b_target_share", "b_carry_share",
             # The prior half of each blend, so a note can tell a man with no

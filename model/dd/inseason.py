@@ -550,11 +550,17 @@ def target_rows(season: int, week: int) -> pd.DataFrame:
     # model was fitted on the weighted one: Germie Bernard's 9, 12 and 5
     # targets on 92% of the snaps counted no more than his 1 and 2 on 27-40%.
     role = [c for c in ROLE if c in raw]
+    # The plain season average, kept for the notes alone: what a reader means
+    # by "he has averaged". The model reads the weighted sd_ numbers, never
+    # these, and quoting the weighted ones as an average made every note's
+    # "projected" and "averaged" read as the same number twice.
+    avg = latest[role].add_prefix("avg_")
     prior = prior.sort_values(["player_id", "week"])
     latest[role] = prior.groupby("player_id")[role].agg(
         lambda x: x.ewm(halflife=ROLE_HALFLIFE, ignore_na=True).mean().iloc[-1])
     latest.columns = [f"sd_{c}" for c in latest.columns]
     latest["sd_games"] = prior.groupby("player_id").week.count()
+    latest = latest.join(avg)
     # The offence around him, rebuilt at the boundary for the same reason the
     # player's own role is. The panel carries sd_team_plays as the state BEFORE
     # each week, so lifting it off the week-1 row returns nothing, and every
