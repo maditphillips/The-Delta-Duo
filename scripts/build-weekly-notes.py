@@ -20,6 +20,7 @@ import os
 import sys
 import csv
 import math
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -213,9 +214,24 @@ def workload_line(player: str, pos: str) -> str:
     kinds = {"scale_carries": "carries", "scale_targets": "targets", "scale_snaps": "snaps"}
     parts = [f"{float(x.weight):.0%} of his {kinds[x.basis]}" for x in g.itertuples() if x.basis in kinds]
     src = g.from_player.dropna()
-    if len(src) and (g.weight.astype(float) > 1).any():
-        return (f"Priced by hand on his role in the last game he shared with {src.iloc[0]}, "
-                f"when he was the lead back. ")
+    # Priced on a measured role rather than a cut: the games he shared with a
+    # returning starter (Braelon Allen with Breece Hall), or what his team's
+    # No. 2 back got (Emanuel Wilson). The per-game numbers come from each
+    # row's reason, which says what the weight was set from.
+    rates = []
+    for x in g.itertuples():
+        m = re.search(r":\s*([^:]+?) a game\.", str(x.reason or ""))
+        if m and x.basis in kinds:
+            rates.append(m.group(1))
+    rate = (rates[0] if len(rates) == 1 else ", ".join(rates[:-1]) + " and " + rates[-1]) if rates else ""
+    why = str(g.reason.iloc[0] or "")
+    shared = re.search(r"priced on the (\w+) games they have shared \(([^)]*)\)", why)
+    if len(src) and shared and rate:
+        return (f"{src.iloc[0]} is back, so he is priced by hand on the {shared.group(1)} games "
+                f"they have shared ({shared.group(2)}): {rate} a game. ")
+    role = re.search(r"Priced on (what [^:]+?)(?: \([^)]*\))?:", why)
+    if len(src) and role and rate:
+        return f"Priced by hand on {role.group(1)}: {rate} a game. "
     who = f"{src.iloc[0]} is back, so he" if len(src) else "Back from a long absence, so he"
     body = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
     return f"{who} keeps {body}, set by hand. "
