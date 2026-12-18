@@ -338,17 +338,21 @@ def played(r, pos: str) -> str:
     a rank it was impossible to tell which was which, so the measured half is
     now said separately and labelled.
 
-    The sd_ columns are expanding means over the weeks strictly before this
-    one, so after a single game they are that game and can be quoted as counts.
-    From the second game they are averages and have to be called averages.
+    It quotes the plain season average (the model's avg_ columns). The sd_
+    role numbers the model reads weight recent games more, and quoted as "he
+    has averaged" they matched the projection almost exactly and read as the
+    same number twice. After a single game the average is that game and can be
+    quoted as counts; from the second game it has to be called an average.
     """
     n = num(r.get("sd_games"), 0)
     if not n:
         return ""
-    ca, ta, at = (num(r.get("sd_carries")), num(r.get("sd_targets")),
-                  num(r.get("sd_attempts")))
-    cs, ts, ss = (num(r.get("sd_carry_share")), num(r.get("sd_target_share")),
-                  num(r.get("sd_snap_share")))
+
+    def avg(c):
+        v = num(r.get(f"avg_{c}"))
+        return v if v is not None else num(r.get(f"sd_{c}"))
+    ca, ta, at = avg("carries"), avg("targets"), avg("attempts")
+    cs, ts, ss = avg("carry_share"), avg("target_share"), avg("snap_share")
     one = n < 2
     fmt = (lambda v, w: f"{v:.0f} {w}") if one else (lambda v, w: f"{v:.1f} {w} a game")
     bits = []
