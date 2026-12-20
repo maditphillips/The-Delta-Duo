@@ -1,8 +1,10 @@
 player_name,position,team,sleeper,games,last_game,missed,role_basis,snaps,attempts,carries,targets,marked_playing
+Malik Willis,QB,MIA,Questionable,8,9.0,5,this season,1.0,26.102270307301172,3.8761423749153976,0.0,False
 Kyler Murray,QB,MIN,,6,8.0,6,this season,0.9508861061757616,27.510513304115303,5.1918779643582305,0.0,False
 Dillon Gabriel,QB,CLE,,0,,13,last season,0.6112382288379389,20.555555555555557,1.5555555555555556,0.0,False
 Dameon Pierce,RB,CHI,,3,7.0,6,this season,0.7687672642712109,0.0,12.679622758982958,3.187672642712109,False
 Devin Neal,RB,WAS,,0,,13,last season,0.4111520602356798,0.0,6.333333333333333,2.111111111111111,False
+Brian Robinson,RB,ATL,,6,6.0,7,this season,0.2695344259888507,0.0,7.306019374818708,1.24089878585932,False
 Theo Johnson,TE,NYG,,6,11.0,3,last season,0.8486307306808027,0.0,0.0,4.933333333333334,False
 Jake Ferguson,TE,DAL,Questionable,8,9.0,4,last season,0.6096406297556214,0.0,0.058823529411764705,6.0,False
 Antonio Williams,WR,WAS,Questionable,11,12.0,2,this season,0.764271274304447,0.013236665573768933,0.0,5.6746330206086775,False
