@@ -39,7 +39,7 @@ ax.set_ylim(min(b.h2.min(), b.h1.min()) - 15, max(b.h1.max(), b.h2.max()) + 40)
 ax.legend(frameon=False, loc='upper right', ncol=2)
 ax.set_title('Ravens point differential by half, 2020–2026\n"Drop rank" = how big the 1st-to-2nd-half fall was vs. all 32 teams (#1 = biggest)',
              loc='left', fontsize=12)
-fig.text(.01, .005, '*2026 through Week 10. Second half = 3rd + 4th quarters (overtime excluded). Regular season + playoffs. Data: nflverse.',
+fig.text(.01, .005, '*2026 through Week 15. Second half = 3rd + 4th quarters (overtime excluded). Regular season + playoffs. Data: nflverse.',
          fontsize=8.5, color=INK2)
 save(fig, 'chart_halves_by_season.png')
 

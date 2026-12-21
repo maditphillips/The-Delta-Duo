@@ -1,0 +1,5 @@
+sample,seasons,games,ravens_games,ravens_lost,ravens_odds_ratio,ci_low,ci_high,p_value
+Led by 1-16 entering the 4th,2020-2025,1237,47,14,2.571,1.953,3.385,0.0
+Led by 1-16 entering the 4th,2020-2026,1406,53,17,2.861,2.23,3.67,0.0
+Led by 1-16 at halftime,2020-2025,1334,56,15,1.722,1.333,2.225,0.0
+Led by 1-16 at halftime,2020-2026,1515,63,21,2.198,1.752,2.758,0.0

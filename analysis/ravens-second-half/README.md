@@ -1,7 +1,47 @@
 # Why do the Ravens fade in second halves? (2020–2026)
 
-Data: nflverse play-by-play, regular season + playoffs. 2026 is through Week 10.
+Data: nflverse play-by-play, regular season + playoffs. 2026 is through Week 15 (re-run Dec 21, 2026).
 "Second half" = 3rd + 4th quarters (overtime left out). "Leading" = up 1–16 points.
+
+## Update — re-run through 2026 Week 15
+Every script was re-run with nflverse data through Week 15 (four new Ravens games: Weeks 11, 12, 14, 15; Week 13
+was a bye). `build_data.py` rebuilds the combined files. 2026 coverage/pressure tracking data is still not published,
+so the two full models (sections 16 and the expanded model) still cover 2020–2025.
+
+**The new games — 3 more blown leads, not 2:**
+
+| Week | Opponent | Best Ravens position | Result | How it was lost |
+|---|---|---|---|---|
+| 11 | at CAR | Led 26–22 at half, up 12 at one point | **Lost 35–33** | 2nd half: Ravens offense went punt, punt, turnover, (TD), turnover; Carolina scored 13 |
+| 12 | at HOU | Up 14 in the 3rd; 90% win chance | **Lost 26–23 (OT)** | With a 7-point lead in the 4th: 7-play drive with 6 runs ended in a punt; Houston tied on a 5-pass TD drive; Ravens missed a FG; Houston won with an OT FG |
+| 14 | vs TB | Up 9 in the 4th; 94% win chance | **Lost 33–32** | Tampa Bay scored TDs on 12- and 13-play drives (22 passes, 4 runs) with a Ravens turnover in between |
+| 15 | at PIT | Trailed most of the game, best lead 4 | Tied 13–13 | Not a blown lead |
+
+**What changed:**
+- **2026 season:** 1st halves +45, 2nd halves **−105** (31st of 32); drop of −150, still the **biggest in the NFL**.
+  Offense: 200 points in 1st halves vs 103 in 2nd halves (biggest drop in NFL). Defense: 155 allowed vs 208 (3rd biggest).
+- **2020–2026 totals:** +469 1st halves vs +67 2nd halves (−402), still the biggest drop in the NFL.
+- **Blown leads 2020–2026:** lost after leading by 10+: **19 of 77** (25%, most in NFL); lost after an 85%+ win
+  chance: **20 of 89** (22.5%, most in NFL and now the **highest rate** in the NFL, up from 3rd); led at half and lost:
+  22 of 75 (29%, 6th highest rate, up from 11th).
+- **2026 4th-quarter pass defense with a 1–16 lead** (74 dropbacks now): +0.36 EPA per dropback, **2nd worst in
+  the NFL**; completion % over expected **+14.4, the highest in the NFL**; zero takeaways. 2026 defense EPA per play by
+  quarter: 5th best in Q1, 15th in Q2, 10th in Q3, **31st in Q4**.
+- **Quarter margins 2020–2026:** Q1 1st, Q2 1st, Q3 5th, Q4 23rd.
+- **Late-game situation:** opponents now score on 36% of the drives right after a Ravens 4th-quarter possession with a lead,
+  still the highest in the NFL (league 27%).
+- **Model check including 2026** (`model_2026check.py`, smaller model without the coverage variables): the Ravens'
+  extra odds of blowing a 1–16 point 4th-quarter lead rise from **2.6× (2020–25) to 2.9× (2020–26)**, and for halftime
+  leads from 1.7× to 2.2× (all p < 0.001).
+- **Coaching tree:** the 2026 Ravens now rank 3rd in extra 2nd-half points allowed and 1st in 2nd-half pass fade;
+  the 2026 Seahawks (Macdonald) rank 27th and 29th, and the 2026 Chargers (after Minter left) 29th and 21st.
+- **Psychologist comparisons** (Ravens in the no-psychologist group) moved slightly toward the psychologist teams:
+  confident group, lost after leading at half 15.5% vs 25.3% (p = 0.011 seasons, 0.002 teams; controlled p = 0.040);
+  expanded group, leading entering the 4th controlled p = 0.019 and leading at half p = 0.037. Win %: 60.1% vs 48.3%
+  (confident), 51.1% vs 48.3% (expanded). Tables in sections 12–15 below are from the Week 10 run; the CSV files have
+  the updated numbers.
+- **Blitz (FTN charting) in the 4th quarter, 2026:** 36% vs NFL 30% (6th); 2020–2026 overall still about average
+  (19th), while Cover 0 remains 1st.
 
 ## 1. How unusual is the fade?
 
@@ -13,13 +53,13 @@ Data: nflverse play-by-play, regular season + playoffs. 2026 is through Week 10.
 | 2023 | Harbaugh | +132 | +85 | −47 | **6th** | Big drop |
 | 2024 | Harbaugh | +109 | +57 | −52 | **7th** | Big drop |
 | 2025 | Harbaugh | +5 | +21 | +16 | 20th | — |
-| 2026 | Minter | +35 | **−92** | −127 | **1st** | Won 1st half, lost 2nd + biggest drop in NFL; 2nd half is last in NFL |
+| 2026 | Minter | +45 | **−105** | −150 | **1st** | Won 1st half, lost 2nd + biggest drop in NFL; 2nd half 31st in NFL (through Week 15) |
 
-- **Over 2020–2026 combined, the Ravens' drop (+459 first halves → +80 second halves, −379) is the biggest in the NFL.**
+- **Over 2020–2026 combined, the Ravens' drop (+469 first halves → +67 second halves, −402) is the biggest in the NFL.**
   League average drop is 0.
-- Best comparison: Buffalo had the same first-half margin (+455) and was **+606** in second halves.
+- Best comparison: Buffalo had about the same first-half margin (+448) and was **+640** in second halves.
 - Fair caveat: no team keeps all of its first-half edge. League-wide, teams carry about 35% of
-  their first-half margin into the second half. Against that yardstick the Ravens are 74 points
+  their first-half margin into the second half. Against that yardstick the Ravens are 93 points
   below expected over the span (11th worst). Most of that shortfall comes from 2022 and 2026; in
   2023–2025 their second halves were about as good as expected. The pattern is real, but it
   isn't every year.
@@ -28,7 +68,7 @@ Data: nflverse play-by-play, regular season + playoffs. 2026 is through Week 10.
 
 ## 2. It's a 4th-quarter problem
 
-Average point margin per game by quarter: Q1 +1.64 (**1st**), Q2 +2.25 (**1st**), Q3 +1.35 (4th), **Q4 −0.67 (24th)**.
+Average point margin per game by quarter: Q1 +1.73 (**1st**), Q2 +2.11 (**1st**), Q3 +1.16 (5th), **Q4 −0.61 (23rd)**.
 
 ![quarters](chart_by_quarter.png)
 
@@ -36,10 +76,10 @@ Average point margin per game by quarter: Q1 +1.64 (**1st**), Q2 +2.25 (**1st**)
 
 | | Ravens | NFL rate | Ravens rank |
 |---|---|---|---|
-| Lost after leading by 10+ | **17** of 75 (23%) | 17% | **Most in NFL** (9th by rate) |
-| Lost after 85%+ win probability | **18** of 87 (21%) | 12% | **Most in NFL** (3rd by rate) |
-| Led at half, lost the game | 19 of 72 (26%) | 23% | 11th |
-| Led at half, lost the 2nd half | 31 of 72 (43%) | 49% | 27th (better than average) |
+| Lost after leading by 10+ | **19** of 77 (25%) | 17% | **Most in NFL** (6th by rate) |
+| Lost after 85%+ win probability | **20** of 89 (22.5%) | 12% | **Most in NFL** (**1st by rate**) |
+| Led at half, lost the game | 22 of 75 (29%) | 23.5% | 6th |
+| Led at half, lost the 2nd half | 34 of 75 (45%) | 49.5% | 22nd (better than average) |
 
 Two things stand out. First, they get big leads more than almost anyone, so the raw count is
 inflated. But the *rate* of losing after an 85% win chance is nearly double the league's.
@@ -55,17 +95,17 @@ Full list of flagged games: `game_flags.csv` (filter team = BAL).
 ### Defense: the main problem
 4th quarter, leading by 1–16, pass plays (`pass_run_by_period.csv`, `q4_pass_defense_by_season.csv`):
 
-- EPA per dropback allowed: **Ravens +0.153 vs NFL +0.013. Worst in the NFL over 2020–2026.**
-- Worse than league average in 6 of 7 seasons (all but 2023). That holds across three defensive
+- EPA per dropback allowed: **Ravens +0.162 vs NFL +0.009. Worst in the NFL over 2020–2026.**
+- Worse than league average in 6 of 7 seasons (all but 2023); 2026 is 2nd worst in the NFL. That holds across three defensive
   coordinators (Martindale, Macdonald, Orr) and the 2026 staff.
 - Same defense in the 1st half with a lead is good: −0.047 EPA per play allowed, better than the NFL's +0.016.
 
 Second half with a lead (`behavior.csv`), Ravens vs NFL, rank of 32:
-- EPA allowed per play +0.062 vs +0.001 (**5th worst**)
-- 3rd downs allowed 43% vs 40% (**4th worst**); 34% when leading in the 1st half
-- Explosive plays allowed 10.2% vs 8.8% (**3rd worst**)
-- Takeaways 1.9% of plays vs 2.6% (**28th**)
-- Points allowed per opponent drive: 2.52 vs 2.08 (**4th most**). Above league average every season except 2023.
+- EPA allowed per play +0.067 vs +0.001 (**3rd worst**)
+- 3rd downs allowed 44% vs 40% (**4th worst**); 35% when leading in the 1st half
+- Explosive plays allowed 10.1% vs 8.8% (**5th worst**)
+- Takeaways 1.8% of plays vs 2.6% (**30th**)
+- Points allowed per opponent drive: 2.57 vs 2.09 (**4th most**). Above league average every season except 2023.
 
 ![q4 pass d](chart_q4_pass_defense.png)
 
@@ -387,6 +427,7 @@ PFF's position (ED = edge), so edge rushers listed as "LB" on draft day count as
   agency, so even good edge picks often weren't kept.
 
 ## 12. Teams with vs without a dedicated sports psychologist
+*Numbers in this section are from the Week 10 run; see the Update section at the top and the CSV files for the Week 15 re-run.*
 Files: `psych_compare.py` → `psych_compare.csv`, `psych_compare_teams.csv`; team list in `sports_psychologists.md`.
 2020–2026, regular season + playoffs.
 
@@ -426,6 +467,7 @@ Groups:
 ![psych](chart_psych_compare.png)
 
 ## 13. Do teams with a psychologist win more? Is it significant?
+*Numbers in this section are from the Week 10 run; see the Update section at the top and the CSV files for the Week 15 re-run.*
 Files: `psych_wins.py` → `psych_wins.csv`, `psych_wins_teams.csv`, `psych_wins_before_after.csv`. Groups from
 `psych_groups.py`. **The Ravens are in the no-psychologist group** (confirmed none, like the Steelers). Ties = half a
 win. Tests use team-seasons or teams, not single games, because games within a season aren't independent.
@@ -446,6 +488,7 @@ win. Tests use team-seasons or teams, not single games, because games within a s
 ![psych wins](chart_psych_wins.png)
 
 ## 14. Do teams with a psychologist blow fewer leads? Is it significant?
+*Numbers in this section are from the Week 10 run; see the Update section at the top and the CSV files for the Week 15 re-run.*
 Files: `psych_blown.py` → `psych_blown.csv`, `psych_blown_teams.csv`, `psych_blown_before_after.csv`,
 `psych_blown_controlled.csv`. Same groups as section 13 (Ravens in the no-psychologist group). Blown-lead flags
 rebuilt from play-by-play for 2017–2026 so the 3 seasons before each hire can be compared.
@@ -486,6 +529,7 @@ controls for team strength, errors clustered by team.
 ![psych blown](chart_psych_blown.png)
 
 ## 15. Same tests, adding the "possible" psychologist teams
+*Numbers in this section are from the Week 10 run; see the Update section at the top and the CSV files for the Week 15 re-run.*
 Files: `*_expanded.csv`, `chart_psych_wins_expanded.png`, `chart_psych_blown_expanded.png`; groups in `psych_groups.py`.
 Adds Giants (2020–), Commanders (2021–), Panthers (2023–), Falcons (2024–) from their stated start years, and Rams,
 Buccaneers, Jaguars, Vikings, Cardinals for all of 2020–2026 (no date given, so no before/after for them).
@@ -596,6 +640,8 @@ What it says:
 - `split_2026.py` → `off_def_split.csv`
 - `coaching_tree.py` → `coaching_tree.csv`, `team_season_defense.csv`
 - `game_situation.py` → `situation_offense.csv`, `situation_handoff.csv`
+- `build_data.py DATA` → builds `pbp_slim.parquet` and `pbp_deep.parquet` (run first)
+- `model_2026check.py DATA` → `model_2026check.csv`
 - `penalties.py` → `penalties_q4.csv`
 - `psych_compare.py` → `psych_compare.csv`, `psych_compare_teams.csv`
 - `psych_groups.py` — team groups for the psychologist comparisons (confident vs expanded)

@@ -26,4 +26,4 @@ season,team,games,h1_diff,h2_diff,coach,h1_rank,h2_rank,gap,gap_rank,pattern
 2023,BAL,19,132.0,85.0,John Harbaugh,1,3,-47.0,6,False
 2024,BAL,19,109.0,57.0,John Harbaugh,2,8,-52.0,7,False
 2025,BAL,17,5.0,21.0,John Harbaugh,16,11,16.0,20,False
-2026,BAL,10,35.0,-92.0,Jesse Minter,8,32,-127.0,1,True
+2026,BAL,14,45.0,-105.0,Jesse Minter,5,31,-150.0,1,True

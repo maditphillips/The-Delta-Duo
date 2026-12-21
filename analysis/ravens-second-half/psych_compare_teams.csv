@@ -1,22 +1,22 @@
 grp,team,team_seasons,games,gap_2h_minus_1h_pg,q4_diff_pg,def_extra_2h_pts_pg,blew_10_rate,lost_after_85pct_rate,blew_q4_lead_rate
-Has psychologist,BUF,4.0,67.0,3.313,2.015,-2.134,0.049,0.04,0.089
-Has psychologist,CHI,5.0,79.0,2.076,0.038,-1.57,0.219,0.19,0.235
-Has psychologist,DET,6.0,98.0,-2.469,0.735,1.429,0.096,0.066,0.093
-Has psychologist,GB,7.0,118.0,-1.178,-0.178,0.703,0.149,0.101,0.155
-Has psychologist,KC,5.0,87.0,-0.977,0.644,-1.218,0.082,0.061,0.1
-Has psychologist,TEN,1.0,9.0,8.111,1.444,-2.889,1.0,0.667,
-No psychologist: Steelers (confirmed),PIT,7.0,115.0,2.73,0.957,-1.539,0.087,0.043,0.082
-No psychologist: none found,CIN,7.0,116.0,0.086,-0.284,-0.224,0.148,0.114,0.203
-No psychologist: none found,CLE,7.0,114.0,-1.632,-0.939,0.807,0.159,0.055,0.185
-No psychologist: none found,DAL,7.0,115.0,0.252,1.313,-1.33,0.096,0.076,0.111
-No psychologist: none found,DEN,7.0,113.0,1.637,1.425,-0.54,0.15,0.136,0.204
-No psychologist: none found,HOU,7.0,117.0,-1.624,-0.282,0.573,0.152,0.153,0.268
-No psychologist: none found,IND,7.0,113.0,-1.416,-1.54,-0.071,0.255,0.188,0.259
-No psychologist: none found,LAC,7.0,113.0,-3.088,-0.912,0.566,0.264,0.156,0.255
-No psychologist: none found,LV,7.0,112.0,-0.161,-1.009,-0.027,0.2,0.14,0.243
-No psychologist: none found,MIA,7.0,112.0,-1.902,-0.259,0.402,0.184,0.113,0.102
-No psychologist: none found,NE,7.0,116.0,1.716,0.802,-1.336,0.085,0.083,0.094
-No psychologist: none found,NO,7.0,112.0,2.188,0.893,-1.402,0.152,0.088,0.146
-No psychologist: none found,NYJ,7.0,111.0,3.468,-0.559,-2.324,0.286,0.211,0.367
-No psychologist: none found,SF,7.0,121.0,-1.669,0.38,1.207,0.184,0.075,0.139
-Ravens,BAL,7.0,118.0,-3.212,-0.669,2.39,0.227,0.207,0.227
+Has psychologist,BUF,4.0,72.0,3.653,2.222,-2.292,0.047,0.037,0.085
+Has psychologist,CHI,5.0,84.0,2.095,0.179,-1.548,0.222,0.174,0.216
+Has psychologist,DET,6.0,103.0,-2.583,0.563,1.767,0.105,0.076,0.103
+Has psychologist,GB,7.0,122.0,-1.27,-0.164,0.738,0.157,0.11,0.162
+Has psychologist,KC,5.0,91.0,-0.945,0.604,-1.253,0.08,0.059,0.115
+Has psychologist,TEN,1.0,14.0,5.786,1.071,-2.643,0.5,0.4,0.0
+No psychologist: Steelers (confirmed),PIT,7.0,120.0,2.567,0.917,-1.608,0.085,0.042,0.098
+No psychologist: none found,CIN,7.0,121.0,-0.066,-0.256,-0.157,0.158,0.111,0.213
+No psychologist: none found,CLE,7.0,118.0,-1.949,-1.059,0.966,0.17,0.053,0.207
+No psychologist: none found,DAL,7.0,119.0,-0.235,1.143,-1.092,0.111,0.088,0.125
+No psychologist: none found,DEN,7.0,118.0,1.737,1.492,-0.678,0.143,0.129,0.196
+No psychologist: none found,HOU,7.0,121.0,-1.413,-0.264,0.496,0.152,0.164,0.281
+No psychologist: none found,IND,7.0,116.0,-1.353,-1.534,-0.293,0.265,0.197,0.268
+No psychologist: none found,LAC,7.0,118.0,-2.644,-0.669,0.331,0.259,0.154,0.25
+No psychologist: none found,LV,7.0,116.0,-0.009,-1.138,-0.086,0.2,0.154,0.263
+No psychologist: none found,MIA,7.0,117.0,-1.564,-0.419,0.103,0.184,0.113,0.102
+No psychologist: none found,NE,7.0,119.0,1.437,0.832,-1.218,0.082,0.081,0.091
+No psychologist: none found,NO,7.0,117.0,2.282,0.872,-1.35,0.149,0.086,0.143
+No psychologist: none found,NYJ,7.0,115.0,2.991,-0.652,-2.0,0.25,0.195,0.353
+No psychologist: none found,SF,7.0,126.0,-1.627,0.437,0.929,0.175,0.071,0.132
+Ravens,BAL,7.0,122.0,-3.295,-0.615,2.311,0.247,0.225,0.237
