@@ -252,7 +252,7 @@ def backtest(seasons=range(2021, 2026), verbose=True):
     rows, calls = [], []
     for pos in POS:
         col = "actual_ppr"
-        d = ins.blend(rankable(panel, pos), ins.K_ROLE, ins.K_EFF)
+        d = ins.blend(rankable(panel, pos), ins.K_ROLE_POS, ins.K_EFF)
         d = d.merge(al, on=["season", "week", "team", "player_id"], how="left")
         d["hit"] = d[INH].fillna(0).sum(axis=1) > 0
         d[INH] = d[INH].fillna(0.0)

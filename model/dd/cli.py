@@ -188,6 +188,8 @@ def cmd_week():
             # Plain season averages, for the notes only (see target_rows).
             "avg_targets", "avg_carries", "avg_attempts", "avg_snap_share",
             "avg_target_share", "avg_carry_share",
+            # Running backs' points a game played this season (inseason.PPG).
+            "sd_ppg_recent",
             "b_targets", "b_carries", "b_attempts", "b_snap_share",
             "b_target_share", "b_carry_share",
             # The prior half of each blend, so a note can tell a man with no

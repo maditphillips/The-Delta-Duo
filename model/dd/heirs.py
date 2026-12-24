@@ -87,7 +87,7 @@ def generate(season: int, week: int, verbose: bool = True) -> pd.DataFrame:
         # exactly who this function is looking for. From Friday's final report
         # on, Mike Evans, Rashee Rice and the rest vanished here and their
         # teammates got nothing. Sleeper's list decides who is out below.
-        te = ins.blend(rankable(rows.assign(is_out=0), pos), ins.K_ROLE, ins.K_EFF)
+        te = ins.blend(rankable(rows.assign(is_out=0), pos), ins.K_ROLE_POS, ins.K_EFF)
         te = te[te.sd_games.fillna(0) > 0].copy()
         te["key"] = te.player_name.map(bare)
         te["touches"] = te.sd_targets.fillna(0) + te.sd_carries.fillna(0)
@@ -136,7 +136,7 @@ def generate(season: int, week: int, verbose: bool = True) -> pd.DataFrame:
     # top 32 on their relief and spot-start games (Joe Fagnano, Shedeur
     # Sanders) above starters with thin histories (Fernando Mendoza).
     from .rebound import _players
-    qb = ins.blend(rankable(rows.assign(is_out=0), "QB"), ins.K_ROLE, ins.K_EFF).copy()
+    qb = ins.blend(rankable(rows.assign(is_out=0), "QB"), ins.K_ROLE_POS, ins.K_EFF).copy()
     qb["key"] = qb.player_name.map(bare)
     gone = set(zip(out.key, out.team))
     qb["is_out"] = [(k, t) in gone for k, t in zip(qb.key, qb.team)]

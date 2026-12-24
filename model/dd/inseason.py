@@ -270,7 +270,7 @@ def usable(panel: pd.DataFrame) -> pd.DataFrame:
     return panel[panel.season >= FIRST_IN_SEASON]
 
 
-def blend(df: pd.DataFrame, k_role: float, k_eff: float,
+def blend(df: pd.DataFrame, k_role, k_eff: float,
           k_team: float | None = None) -> pd.DataFrame:
     """Weigh this season against last, by how much of this season there is.
 
@@ -283,6 +283,14 @@ def blend(df: pd.DataFrame, k_role: float, k_eff: float,
     """
     out = df.copy()
     n = out.get("sd_games", pd.Series(0.0, index=out.index)).fillna(0.0)
+    # k_role is one number, or a dict by position with a "default" (K_ROLE_POS,
+    # what the live board and its training use). The team blends below take
+    # the default: they describe the offence, not one position.
+    k_team_default = k_role
+    if isinstance(k_role, dict):
+        k_team_default = k_role["default"]
+        pos = out["position"] if "position" in out else pd.Series(None, index=out.index)
+        k_role = pos.map(lambda p: k_role.get(p, k_role["default"])).astype(float).to_numpy()
     for name, (sd, prior, kind) in PAIRS.items():
         if sd not in out or prior not in out:
             continue
@@ -291,7 +299,7 @@ def blend(df: pd.DataFrame, k_role: float, k_eff: float,
         out[f"b_{name}"] = np.where(
             cur.isna(), old,
             np.where(old.isna(), cur, (n * cur + k * old) / (n + k)))
-    kt = k_team if k_team is not None else k_role
+    kt = k_team if k_team is not None else k_team_default
     nt = out.get("sd_team_games", pd.Series(0.0, index=out.index)).fillna(0.0)
     for name, (sd, prior) in TEAM_PAIRS.items():
         if sd not in out or prior not in out:
@@ -378,6 +386,25 @@ def search_k(panel: pd.DataFrame, position: str, scoring_col: str,
 # large enough to mean something.
 K_ROLE, K_EFF = 1.0, np.inf
 
+# Receivers lean on last season more: three games of it, not one. Backtested
+# 2022-2025 with the real model and only this changed, together with the
+# running back points feature below: receivers' startable list +1.35 in weeks
+# 2-8 and +0.40 in weeks 9-18, old depth +0.47 and +0.24. A receiver's target
+# share over a few games is noisier than a back's carry share, and last
+# season steadies it. Every other position stays at one game.
+K_ROLE_POS = {"default": K_ROLE, "WR": 3.0}
+
+# Running backs also read what they have scored this season: PPR points a game
+# played (a game with a stats line), recent games counting more (half-life 3),
+# before the week. The model otherwise sees only usage, so a back turning his
+# touches into points, or not, was invisible to it. Backtested with the
+# receiver change above: running backs' startable list +0.84 in weeks 2-8 and
+# +0.42 in weeks 9-18, better on old depth and the whole list too. It did not
+# help quarterbacks, receivers or tight ends.
+PPG_POS = ("RB",)
+PPG_HALFLIFE = 3.0
+PPG = "sd_ppg_recent"
+
 GROUPS = {
     "in-season role": [f"b_{k}" for k, v in PAIRS.items() if v[2] == "role"] + ["sd_games"],
     "efficiency": [f"b_{k}" for k, v in PAIRS.items() if v[2] == "eff"],
@@ -393,7 +420,7 @@ GROUPS = {
 def ablate(panel: pd.DataFrame, position: str, scoring_col: str, seasons):
     """Drop each group in turn and see what the list loses without it."""
     from .features import rankable
-    d = blend(rankable(usable(panel), position), K_ROLE, K_EFF)
+    d = blend(rankable(usable(panel), position), K_ROLE_POS, K_EFF)
     full = feature_list(position)
     base = _fast_eval(d, full, scoring_col, seasons)
     rows = [{"group": "(everything)", "n_feats": len(full), "rho": base, "delta": 0.0}]
@@ -441,7 +468,7 @@ def backtest(panel: pd.DataFrame, seasons=range(2022, 2026), verbose: bool = Tru
     rows = []
     for pos, col in [("QB", "actual_qb_4pt"), ("RB", "actual_ppr"),
                      ("WR", "actual_ppr"), ("TE", "actual_ppr")]:
-        d = blend(rankable(panel, pos), K_ROLE, K_EFF).sort_values(
+        d = blend(rankable(panel, pos), K_ROLE_POS, K_EFF).sort_values(
             ["player_id", "season", "week"])
         g = d.groupby(["player_id", "season"], sort=False)[col]
         d["sd_ppg"] = g.transform(lambda x: x.shift(1).expanding().mean())
@@ -1009,6 +1036,44 @@ TEAM_TOTAL_POS = ("RB", "WR", "TE")
 TEAM_TOTAL_FEATS = ["team_tgt_total", "tgt_share_of_total"]
 
 
+def ppg_table(seasons=range(FIRST_IN_SEASON, 2027)) -> pd.DataFrame:
+    """PPR points a game played, recent games counting more, after each game.
+
+    One source for training and the live board alike: the weekly stats file,
+    regular season, a game being a week with a stats line. The panel writes a
+    zero for a rostered man's missed week and the live rows have no row at all,
+    so computing it from either would have meant two different numbers.
+    """
+    from . import ingest
+    out = []
+    for s in seasons:
+        try:
+            st = pd.read_parquet(ingest.fetch("stats_player", s))
+        except Exception:
+            continue
+        st = st[st.season_type.eq("REG")][["player_id", "week", "fantasy_points_ppr"]]
+        out.append(st.assign(season=s))
+    t = pd.concat(out).dropna(subset=["fantasy_points_ppr"])
+    t = t.sort_values(["player_id", "season", "week"])
+    t[PPG] = t.groupby(["player_id", "season"], sort=False).fantasy_points_ppr.transform(
+        lambda x: x.ewm(halflife=PPG_HALFLIFE).mean())
+    return t[["player_id", "season", "week", PPG]]
+
+
+def add_ppg(d: pd.DataFrame, table: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Attach PPG as it stood before each row's week (strictly earlier games)."""
+    table = ppg_table() if table is None else table
+    d = d.drop(columns=[PPG], errors="ignore")
+    left = d.reset_index().rename(columns={"index": "_i"})
+    left["week"] = left.week.astype(int)
+    right = table.assign(week=table.week.astype(int))
+    m = pd.merge_asof(left.sort_values("week"), right.sort_values("week"),
+                      on="week", by=["player_id", "season"], allow_exact_matches=False,
+                      direction="backward")
+    d[PPG] = m.set_index("_i")[PPG].reindex(d.index).to_numpy() if "_i" in m else np.nan
+    return d
+
+
 def add_team_target_total(d: pd.DataFrame, playing: pd.Series) -> pd.DataFrame:
     d = d.copy()
     live = playing & d.position.isin(TEAM_TOTAL_POS) & d.b_target_share.notna()
@@ -1040,7 +1105,9 @@ def predict_week(season: int, week: int, panel: pd.DataFrame | None = None,
     weeks = wk_all.groupby(["season", "team"]).week.apply(lambda x: sorted(set(x))).to_dict()
     prev = {(s, t, w): ws[i - 1] for (s, t), ws in weeks.items() for i, w in enumerate(ws) if i}
     on_field = set(map(tuple, wk_all[wk_all.snap_share.fillna(0) > 0][keys].to_numpy()))
-    panel_b = blend(panel, K_ROLE, K_EFF)
+    panel_b = blend(panel, K_ROLE_POS, K_EFF)
+    ppg = ppg_table()
+    panel_b = add_ppg(panel_b, ppg)
     was_on = np.array([(s, prev.get((s, t, w)), pid) in on_field
                        for s, t, w, pid in zip(panel_b.season, panel_b.team, panel_b.week, panel_b.player_id)])
     panel_b = add_team_target_total(panel_b, pd.Series(was_on, index=panel_b.index) & panel_b.is_out.fillna(0).eq(0))
@@ -1064,10 +1131,11 @@ def predict_week(season: int, week: int, panel: pd.DataFrame | None = None,
         hand = pd.read_csv(ROLE_FILE)
         back |= set(hand[(hand.season == season) & (hand.week == week)
                          & hand.basis.astype(str).str.startswith("scale")].player)
+    rows = add_ppg(rows, ppg)
     tes, raws = {}, {}
     for pos in POSITIONS:
-        raw = blend(rankable(rows, pos), K_ROLE, K_EFF)
-        everyone = blend(rankable(rows.assign(is_out=0), pos), K_ROLE, K_EFF)
+        raw = blend(rankable(rows, pos), K_ROLE_POS, K_EFF)
+        everyone = blend(rankable(rows.assign(is_out=0), pos), K_ROLE_POS, K_EFF)
         raws[pos] = raw
         tes[pos] = role_overrides(raw, season, week, pos, sources=everyone)
     allte = pd.concat([tes[p].assign(_pos=p) for p in TEAM_TOTAL_POS if p in tes])
@@ -1083,7 +1151,8 @@ def predict_week(season: int, week: int, panel: pd.DataFrame | None = None,
                                      tgt_share_of_total=tes[p].tgt_share_of_total)
     out = {}
     for pos in POSITIONS:
-        feats = features_final(pos) + (TEAM_TOTAL_FEATS if pos in TEAM_TOTAL_POS else [])
+        feats = features_final(pos) + (TEAM_TOTAL_FEATS if pos in TEAM_TOTAL_POS else []) \
+            + ([PPG] if pos in PPG_POS else [])
         tr_all = rankable(panel_b, pos)
         raw = raws[pos]
         te = tes[pos]
